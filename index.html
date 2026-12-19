@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aiswarya — SMM & Creative Video Production</title>
+  <meta name="description" content="Aiswarya is a Social Media Marketer specializing in Product Commercials, AI Video Ads, UGC Video Ads, and AI Influencer Videos that make brands stand out." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#F8F6F2',
+            sand: '#EFECE6',
+            ivory: '#FFFFFF',
+            espresso: '#1E1B18',
+            taupe: '#6B655D',
+            stone: '#E5DFD6',
+            bronze: '#9A7B56',
+            'bronze-dark': '#7F6342',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    };
+
+  </script>
+  <style>
+    html, body {
+      background-color: #F8F6F2;
+      color: #1E1B18;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+  
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Video card hover zoom */
+    .video-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .video-card:hover img {
+      transform: scale(1.045);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #EFECE6; }
+    ::-webkit-scrollbar-thumb { background: #C8BFAF; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9A7B56; }
+    /* Modal backdrop transition */
+    .modal-panel {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    /* Nav underline hover */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 1px;
+      background-color: #1E1B18;
+      transition: width 0.28s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    .glass-nav {
+      background: rgba(248, 246, 242, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-alabaster text-espresso antialiased selection:bg-espresso selection:text-alabaster">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-stone/70 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-full bg-espresso text-alabaster flex items-center justify-center font-display text-lg font-medium tracking-wide" id="nav-monogram">A</span>
+        <span class="font-display text-2xl font-medium tracking-tight text-espresso" id="nav-brand-name">Aiswarya</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-normal text-taupe" aria-label="Main navigation">
+        <a href="#work" class="nav-link hover:text-espresso transition-colors whitespace-nowrap">Creative Work</a>
+        <a href="#about" class="nav-link hover:text-espresso transition-colors whitespace-nowrap">About</a>
+        <a href="#services" class="nav-link hover:text-espresso transition-colors whitespace-nowrap">Services</a>
+        <a href="#process" class="nav-link hover:text-espresso transition-colors whitespace-nowrap">Process</a>
+        <a href="#booking" class="nav-link hover:text-espresso transition-colors whitespace-nowrap">Booking</a>
+        <a href="#contact" class="nav-link hover:text-espresso transition-colors whitespace-nowrap">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#booking" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-espresso text-alabaster px-4 py-2 text-xs font-medium tracking-wide hover:bg-bronze-dark transition-colors whitespace-nowrap">
+          <span>Book a Call</span>
+        </a>
+        <button id="open-admin-btn" type="button" title="Admin Dashboard" aria-label="Open Admin Dashboard" class="inline-flex items-center gap-1.5 rounded-full border border-stone bg-ivory/80 px-3 py-2 text-xs font-medium text-espresso hover:border-espresso/40 hover:bg-ivory transition-colors whitespace-nowrap">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+        <button id="mobile-menu-toggle" type="button" aria-label="Toggle menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-stone bg-ivory/80 text-espresso hover:bg-ivory transition-colors">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-stone bg-alabaster px-5 py-5">
+      <nav class="flex flex-col gap-3 text-base text-espresso" aria-label="Mobile navigation">
+        <a href="#work" class="mobile-nav-link py-1.5 border-b border-stone/60">Creative Work</a>
+        <a href="#about" class="mobile-nav-link py-1.5 border-b border-stone/60">About</a>
+        <a href="#services" class="mobile-nav-link py-1.5 border-b border-stone/60">Services</a>
+        <a href="#process" class="mobile-nav-link py-1.5 border-b border-stone/60">Process</a>
+        <a href="#booking" class="mobile-nav-link py-1.5 border-b border-stone/60">One-on-One Booking</a>
+        <a href="#contact" class="mobile-nav-link py-1.5">Contact</a>
+        <div class="pt-2 flex gap-2">
+          <a href="#booking" class="mobile-nav-link flex-1 text-center rounded-full bg-espresso text-alabaster py-2.5 text-sm font-medium">Let's Work Together</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         SECTION 1: HERO SECTION
+    ==================================================================== -->
+    <section id="hero" class="pt-28 md:pt-36 pb-20 md:pb-28 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Content -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 rounded-full border border-stone bg-ivory px-3.5 py-1.5 shadow-sm">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600"></span>
+              </span>
+              <span id="hero-status" class="text-xs font-medium tracking-wide text-espresso">Available for New Projects</span>
+            </div>
+
+            <div class="space-y-3">
+              <p id="hero-greeting" class="font-display text-2xl sm:text-3xl text-bronze italic font-normal">Hey, I'm Aiswarya.</p>
+              <h1 id="hero-headline" class="font-display text-4xl sm:text-5xl xl:text-6xl font-medium leading-[1.08] tracking-tight text-espresso">
+                Let's Create Videos That Make Brands Stand Out.
+              </h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-sm text-taupe">
+              <span id="hero-title-badge" class="inline-flex items-center rounded-full bg-sand px-3 py-1 text-xs font-medium uppercase tracking-wider text-espresso">SMM</span>
+              <span class="text-stone">•</span>
+              <p id="hero-intro" class="text-base text-taupe leading-relaxed">Sales,</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="#contact" class="inline-flex items-center gap-2 rounded-full bg-espresso text-alabaster px-6 py-3.5 text-sm font-medium tracking-wide hover:bg-bronze-dark transition-all shadow-sm hover:shadow">
+                <span>Let's Work Together</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#work" class="inline-flex items-center gap-2 rounded-full border border-espresso/20 bg-ivory text-espresso px-6 py-3.5 text-sm font-medium tracking-wide hover:border-espresso transition-all">
+                <i data-lucide="play" class="w-3.5 h-3.5 fill-espresso"></i>
+                <span>Explore My Work</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Featured Video Preview -->
+          <div class="lg:col-span-6">
+            <div class="video-card relative rounded-3xl overflow-hidden border border-stone bg-ivory shadow-[0_20px_50px_-24px_rgba(30,27,24,0.18)] group cursor-pointer" id="hero-video-card" role="button" tabindex="0" aria-label="Play featured video preview">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-sand relative">
+                <img id="hero-video-thumb" src="images/watermarked_img_4358394018207626836.png" alt="Featured commercial video preview" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso/55 via-espresso/10 to-transparent"></div>
+
+                <!-- Top badge -->
+                <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-ivory/90 backdrop-blur px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-espresso">
+                    <i data-lucide="sparkles" class="w-3 h-3 text-bronze"></i>
+                    <span id="hero-video-category">Product Commercials</span>
+                  </span>
+                  <span id="hero-video-duration" class="rounded-full bg-espresso/75 backdrop-blur px-2.5 py-1 text-[11px] font-medium text-alabaster">0:30</span>
+                </div>
+
+                <!-- Center Play Button -->
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-ivory/95 text-espresso flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                    <i data-lucide="play" class="w-6 h-6 sm:w-7 sm:h-7 fill-espresso ml-1"></i>
+                  </span>
+                </div>
+
+                <!-- Bottom Info -->
+                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-3 text-alabaster">
+                  <div>
+                    <p id="hero-video-tag" class="text-[11px] uppercase tracking-[0.18em] text-alabaster/80">Featured Preview • Demo Reel</p>
+                    <h2 id="hero-video-title" class="font-display text-xl sm:text-2xl font-medium leading-tight mt-0.5">Minimalist Skincare Launch Film</h2>
+                  </div>
+                  <span class="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-alabaster/90 bg-espresso/45 backdrop-blur px-3 py-1.5 rounded-full">
+                    Watch
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 2: FEATURED CREATIVE WORK
+    ==================================================================== -->
+    <section id="work" class="py-20 md:py-28 px-5 sm:px-8 bg-sand/70 border-y border-stone/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14 reveal">
+          <div class="space-y-2.5 max-w-xl">
+            <p class="text-xs font-medium uppercase tracking-[0.2em] text-bronze">Featured Creative Work</p>
+            <h2 id="work-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-espresso">
+              Crafted for Attention & Conversion
+            </h2>
+            <p id="work-subtitle" class="text-sm sm:text-base text-taupe leading-relaxed">
+              Replaceable demo previews across three signature formats. Upload your own MP4, YouTube, or Vimeo links anytime from the Admin Dashboard.
+            </p>
+          </div>
+
+          <!-- Category Filters -->
+          <div id="work-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Video categories">
+            <button type="button" data-category="All" class="work-filter-btn rounded-full px-4 py-2 text-xs font-medium transition-all bg-espresso text-alabaster">All</button>
+            <button type="button" data-category="Product Commercials" class="work-filter-btn rounded-full px-4 py-2 text-xs font-medium transition-all bg-ivory text-espresso border border-stone hover:border-espresso/40">Product Commercials</button>
+            <button type="button" data-category="AI Video Ads" class="work-filter-btn rounded-full px-4 py-2 text-xs font-medium transition-all bg-ivory text-espresso border border-stone hover:border-espresso/40">AI Video Ads</button>
+            <button type="button" data-category="AI Influencer Videos" class="work-filter-btn rounded-full px-4 py-2 text-xs font-medium transition-all bg-ivory text-espresso border border-stone hover:border-espresso/40">AI Influencer Videos</button>
+          </div>
+        </div>
+
+        <!-- Video Cards Grid -->
+        <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 3: ABOUT ME
+    ==================================================================== -->
+    <section id="about" class="py-20 md:py-28 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center reveal">
+          <!-- Profile Visual Card (Monogram by default or uploaded photo) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden border border-stone bg-ivory p-3 shadow-sm">
+              <div id="about-photo-frame" class="aspect-[4/5] w-full rounded-2xl overflow-hidden bg-sand flex flex-col items-center justify-center relative">
+                <img id="about-photo-img" src="" alt="Aiswarya profile photo" class="hidden w-full h-full object-cover" />
+                <div id="about-monogram-placeholder" class="flex flex-col items-center justify-center text-center px-8">
+                  <div class="w-28 h-28 rounded-full border border-espresso/15 bg-ivory flex items-center justify-center shadow-sm mb-6">
+                    <span id="about-monogram-letter" class="font-display text-6xl font-medium text-espresso">A</span>
+                  </div>
+                  <p id="about-card-name" class="font-display text-3xl text-espresso font-medium">Aiswarya</p>
+                  <p id="about-card-title" class="text-xs uppercase tracking-[0.22em] text-bronze mt-1.5">SMM</p>
+                  <p class="text-xs text-taupe mt-5 max-w-[210px] leading-relaxed">Upload your real profile photo anytime in the Admin Dashboard.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Editorial About Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="space-y-2.5">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-bronze">About Me</p>
+              <h2 id="about-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-espresso leading-tight">
+                Strategy Meets Cinematic Storytelling
+              </h2>
+            </div>
+
+            <p id="about-intro" class="text-base text-espresso/90 leading-relaxed"></p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <div class="rounded-2xl border border-stone bg-ivory p-5 space-y-1.5">
+                <p class="text-xs font-medium uppercase tracking-wider text-bronze">Professional Background</p>
+                <p id="about-background" class="text-sm text-taupe leading-relaxed"></p>
+              </div>
+              <div class="rounded-2xl border border-stone bg-ivory p-5 space-y-1.5">
+                <p class="text-xs font-medium uppercase tracking-wider text-bronze">Creative Interests</p>
+                <p id="about-interests" class="text-sm text-taupe leading-relaxed"></p>
+              </div>
+              <div class="rounded-2xl border border-stone bg-ivory p-5 space-y-1.5">
+                <p class="text-xs font-medium uppercase tracking-wider text-bronze">My Approach</p>
+                <p id="about-approach" class="text-sm text-taupe leading-relaxed"></p>
+              </div>
+              <div class="rounded-2xl border border-stone bg-ivory p-5 space-y-1.5">
+                <p class="text-xs font-medium uppercase tracking-wider text-bronze">My Work</p>
+                <p id="about-work-desc" class="text-sm text-taupe leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 4: SERVICES ("What I Create")
+    ==================================================================== -->
+    <section id="services" class="py-20 md:py-28 px-5 sm:px-8 bg-sand/70 border-y border-stone/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-12 md:mb-14 space-y-2.5 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-bronze">Services</p>
+          <h2 id="services-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-espresso">What I Create</h2>
+          <p id="services-subtitle" class="text-sm sm:text-base text-taupe leading-relaxed">
+            Tailored short-form and commercial video formats built for modern brands looking to capture attention and drive measurable results.
+          </p>
+        </div>
+
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 5: WORK PROCESS ("Simple Process. Creative Results.")
+    ==================================================================== -->
+    <section id="process" class="py-20 md:py-28 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16 space-y-2.5 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-bronze">Work Process</p>
+          <h2 id="process-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-espresso">
+            Simple Process. Creative Results.
+          </h2>
+        </div>
+
+        <div id="process-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <div class="rounded-3xl border border-stone bg-ivory p-7 sm:p-8 flex flex-col justify-between hover:border-bronze/50 transition-colors">
+            <div>
+              <span class="font-display text-4xl sm:text-5xl text-bronze/80 font-medium">01</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-medium text-espresso mt-4">Tell Me Your Idea.</h3>
+              <p class="text-sm text-taupe leading-relaxed mt-3">Share your product, campaign goal, target audience, and preferred video style through the booking call or inquiry form.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stone/70 text-xs font-medium uppercase tracking-wider text-taupe">Step One</div>
+          </div>
+
+          <div class="rounded-3xl border border-stone bg-ivory p-7 sm:p-8 flex flex-col justify-between hover:border-bronze/50 transition-colors">
+            <div>
+              <span class="font-display text-4xl sm:text-5xl text-bronze/80 font-medium">02</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-medium text-espresso mt-4">Let's Connect.</h3>
+              <p class="text-sm text-taupe leading-relaxed mt-3">We align on creative direction, hooks, visual references, deliverables, and timelines during a focused 30-minute discovery session.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stone/70 text-xs font-medium uppercase tracking-wider text-taupe">Step Two</div>
+          </div>
+
+          <div class="rounded-3xl border border-stone bg-ivory p-7 sm:p-8 flex flex-col justify-between hover:border-bronze/50 transition-colors">
+            <div>
+              <span class="font-display text-4xl sm:text-5xl text-bronze/80 font-medium">03</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-medium text-espresso mt-4">Let's Create.</h3>
+              <p class="text-sm text-taupe leading-relaxed mt-3">Your video concepts move into production and polish—delivered ready to publish across social feeds and paid campaigns.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-stone/70 text-xs font-medium uppercase tracking-wider text-taupe">Step Three</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 6: ONE-ON-ONE BOOKING
+    ==================================================================== -->
+    <section id="booking" class="py-20 md:py-28 px-5 sm:px-8 bg-sand/70 border-y border-stone/70">
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-2xl mb-10 md:mb-12 space-y-2.5 reveal">
+          <p class="text-xs font-medium uppercase tracking-[0.2em] text-bronze">One-on-One Booking</p>
+          <h2 id="booking-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-espresso">
+            Book a 30-Minute Discovery Session
+          </h2>
+          <p class="text-sm sm:text-base text-taupe leading-relaxed">
+            Pick a session directly on Google Calendar when connected, or send a preferred date and time request below to confirm personally.
+          </p>
+        </div>
+
+        <!-- Live Google Calendar Integration Container (shown when Booking URL is set) -->
+        <div id="booking-calendar-live" class="hidden rounded-3xl border border-stone bg-ivory p-6 sm:p-8 shadow-sm mb-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-stone">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="calendar-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-medium text-espresso">Live Google Calendar Connected</h3>
+                <p class="text-xs text-taupe">Real-time availability with automatic double-booking prevention & Google Meet links.</p>
+              </div>
+            </div>
+            <a id="booking-live-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-alabaster px-5 py-2.5 text-xs font-medium hover:bg-bronze-dark transition-colors whitespace-nowrap">
+              <span>Open Booking Page</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+          <div class="mt-6 rounded-2xl overflow-hidden border border-stone bg-alabaster h-[540px]">
+            <iframe id="booking-calendar-iframe" title="Google Calendar Appointment Schedule" class="w-full h-full border-0" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <!-- Booking Setup Notice & Honest Session Request Form -->
+        <div id="booking-setup-view" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 reveal">
+          <!-- Left: Interactive Calendar Date Picker + Honest Status -->
+          <div class="lg:col-span-5 rounded-3xl border border-stone bg-ivory p-6 sm:p-7 space-y-5 flex flex-col justify-between">
+            <div class="space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/80 px-3 py-1 text-[11px] font-medium text-amber-800">
+                    <i data-lucide="calendar" class="w-3 h-3"></i>
+                    <span>Calendar Link Not Connected</span>
+                  </span>
+                  <h3 class="font-display text-2xl font-medium text-espresso mt-3">30-Minute Discovery Session</h3>
+                  <p class="text-xs text-taupe mt-1">Select a preferred date below to request a slot. No fake live availability is shown—live slots appear once you add your Google Calendar Booking URL in Admin.</p>
+                </div>
+              </div>
+
+              <!-- Mini Calendar Month Selector -->
+              <div class="pt-2">
+                <div class="flex items-center justify-between mb-3">
+                  <button type="button" id="cal-prev-month" aria-label="Previous month" class="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-sand transition-colors">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <span id="cal-month-label" class="text-sm font-medium text-espresso"></span>
+                  <button type="button" id="cal-next-month" aria-label="Next month" class="w-8 h-8 rounded-full border border-stone flex items-center justify-center hover:bg-sand transition-colors">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-medium text-taupe mb-1.5">
+                  <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+                <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+              </div>
+
+              <!-- Preferred Time Window Note -->
+              <div class="space-y-2 pt-2">
+                <label for="booking-time-pref" class="block text-xs font-medium text-espresso">Preferred Time Window (to request)</label>
+                <select id="booking-time-pref" class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-espresso">
+                  <option value="">Choose a preferred window</option>
+                  <option value="Morning (10:00 AM – 12:30 PM IST)">Morning (10:00 AM – 12:30 PM IST)</option>
+                  <option value="Afternoon (1:00 PM – 4:00 PM IST)">Afternoon (1:00 PM – 4:00 PM IST)</option>
+                  <option value="Evening (4:30 PM – 7:00 PM IST)">Evening (4:30 PM – 7:00 PM IST)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-sand/80 border border-stone p-3.5 text-xs text-taupe leading-relaxed flex gap-2.5 items-start">
+              <i data-lucide="info" class="w-4 h-4 text-bronze shrink-0 mt-0.5"></i>
+              <span>Add your real Google Calendar Appointment Schedule URL in <strong>Admin → Profile & Links</strong> to show live slots and Google Meet links automatically.</span>
+            </div>
+          </div>
+
+          <!-- Right: Discovery Request Form -->
+          <div class="lg:col-span-7 rounded-3xl border border-stone bg-ivory p-6 sm:p-8 shadow-sm">
+            <h3 class="font-display text-2xl sm:text-3xl font-medium text-espresso">Request Your Session</h3>
+            <p class="text-xs sm:text-sm text-taupe mt-1 mb-6">Your booking is confirmed only after we accept the slot via Google Calendar, Email, or WhatsApp.</p>
+
+            <form id="booking-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="book-name" class="block text-xs font-medium text-espresso mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+                  <input id="book-name" type="text" required placeholder="Your full name" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso" />
+                </div>
+                <div>
+                  <label for="book-email" class="block text-xs font-medium text-espresso mb-1.5">Email Address <span class="text-rose-600">*</span></label>
+                  <input id="book-email" type="email" required placeholder="you@brand.com" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="book-phone" class="block text-xs font-medium text-espresso mb-1.5">Phone Number <span class="text-rose-600">*</span></label>
+                  <input id="book-phone" type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso" />
+                </div>
+                <div>
+                  <label for="book-selected-date" class="block text-xs font-medium text-espresso mb-1.5">Preferred Date <span class="text-rose-600">*</span></label>
+                  <input id="book-selected-date" type="text" readonly required placeholder="Pick a date on the calendar" class="w-full rounded-xl border border-stone bg-sand/70 px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="book-details" class="block text-xs font-medium text-espresso mb-1.5">Project Details (Optional)</label>
+                <textarea id="book-details" rows="3" placeholder="Tell me briefly about your brand and the videos you need..." class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso resize-none"></textarea>
+              </div>
+
+              <div id="booking-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700"></div>
+
+              <div id="booking-success" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3">
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                  <div class="text-xs sm:text-sm text-emerald-900">
+                    <p class="font-medium">Session request saved locally—awaiting confirmation.</p>
+                    <p class="text-emerald-800/80 mt-0.5">To finalize your 30-minute discovery call directly with Aiswarya, send this request via WhatsApp or Email below.</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a id="booking-send-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-espresso text-alabaster px-4 py-2 text-xs font-medium hover:bg-bronze-dark transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a id="booking-send-email" href="#" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/30 bg-ivory text-emerald-900 px-4 py-2 text-xs font-medium hover:bg-emerald-100/50 transition-colors">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Send via Email</span>
+                  </a>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-alabaster px-7 py-3 text-sm font-medium hover:bg-bronze-dark transition-colors">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span>Confirm Booking Request</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION 7: CONTACT SECTION ("Have a Project in Mind?")
+    ==================================================================== -->
+    <section id="contact" class="py-20 md:py-28 px-5 sm:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 reveal">
+          <!-- Left Direct Contact Options -->
+          <div class="lg:col-span-5 space-y-7">
+            <div class="space-y-3">
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-bronze">Contact</p>
+              <h2 id="contact-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-espresso leading-tight">
+                Have a Project in Mind?
+              </h2>
+              <p class="text-sm sm:text-base text-taupe leading-relaxed">
+                Reach out directly on WhatsApp, Email, or Instagram—or share your brief through the inquiry form and I'll get back to you.
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <a id="contact-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 rounded-2xl border border-stone bg-ivory p-4 hover:border-espresso/50 transition-all group">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-espresso group-hover:bg-espresso group-hover:text-alabaster transition-colors">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-taupe">WhatsApp</p>
+                    <p id="contact-wa-display" class="text-sm font-medium text-espresso mt-0.5">+91 7750862365</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-taupe group-hover:text-espresso transition-colors"></i>
+              </a>
+
+              <a id="contact-email-link" href="#" class="flex items-center justify-between gap-4 rounded-2xl border border-stone bg-ivory p-4 hover:border-espresso/50 transition-all group">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  <span class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-espresso group-hover:bg-espresso group-hover:text-alabaster transition-colors shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-medium uppercase tracking-wider text-taupe">Email</p>
+                    <p id="contact-email-display" class="text-sm font-medium text-espresso mt-0.5 truncate">aiswaryaswain27@gmail.com</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-taupe group-hover:text-espresso transition-colors shrink-0"></i>
+              </a>
+
+              <a id="contact-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 rounded-2xl border border-stone bg-ivory p-4 hover:border-espresso/50 transition-all group">
+                <div class="flex items-center gap-3.5">
+                  <span class="w-11 h-11 rounded-full bg-sand flex items-center justify-center text-espresso group-hover:bg-espresso group-hover:text-alabaster transition-colors">
+                    <i data-lucide="instagram" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-taupe">Instagram</p>
+                    <p id="contact-ig-display" class="text-sm font-medium text-espresso mt-0.5">@aiswaryaa_15</p>
+                  </div>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-4 h-4 text-taupe group-hover:text-espresso transition-colors"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Inquiry Form -->
+          <div class="lg:col-span-7 rounded-3xl border border-stone bg-ivory p-6 sm:p-8 shadow-sm">
+            <h3 class="font-display text-2xl sm:text-3xl font-medium text-espresso mb-1">Send a Project Inquiry</h3>
+            <p class="text-xs sm:text-sm text-taupe mb-6">All fields marked * are required. Submissions save cleanly in this site's Admin Inquiries tab and can be sent instantly via Email or WhatsApp.</p>
+
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-name" class="block text-xs font-medium text-espresso mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+                  <input id="inq-name" type="text" required placeholder="Your full name" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso" />
+                </div>
+                <div>
+                  <label for="inq-email" class="block text-xs font-medium text-espresso mb-1.5">Email Address <span class="text-rose-600">*</span></label>
+                  <input id="inq-email" type="email" required placeholder="you@company.com" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="inq-brand" class="block text-xs font-medium text-espresso mb-1.5">Brand / Company Name</label>
+                  <input id="inq-brand" type="text" placeholder="Your brand name" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso" />
+                </div>
+                <div>
+                  <label for="inq-service" class="block text-xs font-medium text-espresso mb-1.5">Service Required <span class="text-rose-600">*</span></label>
+                  <select id="inq-service" required class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-espresso"></select>
+                </div>
+              </div>
+
+              <div>
+                <label for="inq-desc" class="block text-xs font-medium text-espresso mb-1.5">Project Description <span class="text-rose-600">*</span></label>
+                <textarea id="inq-desc" rows="4" required placeholder="Describe your product, target platform, deliverables, and ideal timeline..." class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso placeholder:text-taupe/60 focus:outline-none focus:border-espresso resize-none"></textarea>
+              </div>
+
+              <div id="contact-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700"></div>
+
+              <div id="contact-success" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-3">
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                  <div class="text-xs sm:text-sm text-emerald-900">
+                    <p class="font-medium">Thank you! Your inquiry has been saved.</p>
+                    <p class="text-emerald-800/80 mt-0.5">Click below to deliver it directly to Aiswarya via WhatsApp or Email for the fastest reply.</p>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <a id="contact-send-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-espresso text-alabaster px-4 py-2 text-xs font-medium hover:bg-bronze-dark transition-colors">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a id="contact-send-email" href="#" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-700/30 bg-ivory text-emerald-900 px-4 py-2 text-xs font-medium hover:bg-emerald-100/50 transition-colors">
+                    <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                    <span>Open in Email</span>
+                  </a>
+                </div>
+              </div>
+
+              <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-espresso text-alabaster px-7 py-3 text-sm font-medium hover:bg-bronze-dark transition-colors">
+                <span>Send Inquiry</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       SECTION 8: FOOTER
+  ==================================================================== -->
+  <footer class="bg-espresso text-alabaster pt-16 pb-10 px-5 sm:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-alabaster/15">
+        <div class="md:col-span-6 space-y-4">
+          <h2 id="footer-heading" class="font-display text-3xl sm:text-4xl font-medium tracking-tight text-alabaster">Let's Work with Aiswarya.</h2>
+          <p id="footer-tagline" class="text-sm text-alabaster/70 max-w-md leading-relaxed">
+            Social Media Marketing & creative video production crafted to help modern brands earn attention and drive sales.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-alabaster/50">Navigation</p>
+          <ul class="space-y-2 text-sm text-alabaster/80">
+            <li><a href="#work" class="hover:text-alabaster transition-colors">Creative Work</a></li>
+            <li><a href="#about" class="hover:text-alabaster transition-colors">About Me</a></li>
+            <li><a href="#services" class="hover:text-alabaster transition-colors">What I Create</a></li>
+            <li><a href="#process" class="hover:text-alabaster transition-colors">Work Process</a></li>
+            <li><a href="#booking" class="hover:text-alabaster transition-colors">One-on-One Booking</a></li>
+            <li><a href="#contact" class="hover:text-alabaster transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-medium uppercase tracking-[0.18em] text-alabaster/50">Connect</p>
+          <ul class="space-y-2 text-sm text-alabaster/80">
+            <li><a id="footer-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-alabaster transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i>Instagram</a></li>
+            <li><a id="footer-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:text-alabaster transition-colors"><i data-lucide="message-circle" class="w-4 h-4"></i>WhatsApp</a></li>
+            <li><a id="footer-email-link" href="#" class="inline-flex items-center gap-2 hover:text-alabaster transition-colors"><i data-lucide="mail" class="w-4 h-4"></i>Email</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-alabaster/60">
+        <p id="footer-copyright">Copyright © 2026 Aiswarya. All Rights Reserved.</p>
+        <button id="footer-admin-btn" type="button" class="inline-flex items-center gap-1.5 text-alabaster/60 hover:text-alabaster transition-colors">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          <span>Manage Site</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       VIDEO PLAYBACK MODAL
+  ==================================================================== -->
+  <div id="video-modal" class="hidden fixed inset-0 z-50 bg-espresso/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+    <div class="modal-panel w-full max-w-4xl rounded-3xl overflow-hidden bg-ivory border border-stone shadow-2xl">
+      <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-stone">
+        <div class="min-w-0">
+          <p id="video-modal-category" class="text-[11px] font-medium uppercase tracking-wider text-bronze"></p>
+          <h3 id="video-modal-title" class="font-display text-2xl font-medium text-espresso truncate"></h3>
+        </div>
+        <button id="close-video-modal" type="button" aria-label="Close video modal" class="w-9 h-9 rounded-full border border-stone flex items-center justify-center text-espresso hover:bg-sand transition-colors shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="video-modal-stage" class="aspect-video w-full bg-espresso flex items-center justify-center relative overflow-hidden"></div>
+      <div class="px-5 py-4 bg-alabaster flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-taupe">
+        <p id="video-modal-desc" class="leading-relaxed"></p>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="video-modal-type-badge" class="rounded-full bg-sand px-3 py-1 text-[11px] font-medium text-espresso"></span>
+          <a href="#contact" id="video-modal-inquire" class="rounded-full bg-espresso text-alabaster px-4 py-1.5 text-xs font-medium hover:bg-bronze-dark transition-colors">Inquire About Similar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       ADMIN DASHBOARD DRAWER / MODAL
+  ==================================================================== -->
+  <div id="admin-overlay" class="hidden fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+    <div class="w-full max-w-5xl max-h-[92vh] rounded-3xl bg-alabaster border border-stone shadow-2xl overflow-hidden flex flex-col">
+
+      <!-- Admin Header -->
+      <div class="px-5 sm:px-7 py-4 bg-ivory border-b border-stone flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-full bg-espresso text-alabaster flex items-center justify-center">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <h2 class="font-display text-2xl font-medium text-espresso leading-none">Admin Dashboard</h2>
+            <p class="text-[11px] text-taupe mt-0.5">Edit your personal details, videos, services & booking link without touching code.</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" type="button" class="hidden rounded-full border border-stone px-3.5 py-1.5 text-xs font-medium text-taupe hover:text-espresso hover:border-espresso/40 transition-colors">Lock</button>
+          <button id="close-admin-btn" type="button" aria-label="Close Admin Dashboard" class="w-9 h-9 rounded-full border border-stone flex items-center justify-center text-espresso hover:bg-sand transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Login View -->
+      <div id="admin-login-view" class="flex-1 overflow-y-auto p-6 sm:p-12 flex items-center justify-center">
+        <div class="w-full max-w-md rounded-3xl border border-stone bg-ivory p-7 sm:p-8 shadow-sm space-y-5">
+          <div class="text-center space-y-1.5">
+            <div class="w-12 h-12 rounded-full bg-sand mx-auto flex items-center justify-center text-espresso mb-2">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display text-3xl font-medium text-espresso">Admin Sign In</h3>
+            <p class="text-xs text-taupe">Enter your passcode to manage website content.</p>
+          </div>
+
+          <form id="admin-login-form" class="space-y-4">
+            <div>
+              <label for="admin-passcode-input" class="block text-xs font-medium text-espresso mb-1.5">Admin Passcode</label>
+              <input id="admin-passcode-input" type="password" required placeholder="Enter passcode" class="w-full rounded-xl border border-stone bg-alabaster px-4 py-2.5 text-sm text-espresso focus:outline-none focus:border-espresso" />
+            </div>
+            <div id="admin-login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs text-rose-700">Incorrect passcode. Please try again.</div>
+            <button type="submit" class="w-full rounded-full bg-espresso text-alabaster py-2.5 text-sm font-medium hover:bg-bronze-dark transition-colors">Unlock Dashboard</button>
+          </form>
+
+          <div class="rounded-2xl bg-sand/70 border border-stone p-3.5 text-[11px] text-taupe leading-relaxed">
+            <strong>Preview passcode:</strong> <code class="bg-ivory px-1.5 py-0.5 rounded border border-stone text-espresso">aiswarya2026</code> (changeable in Settings). Changes save in your browser locally; for a multi-device public site, connect a live backend auth & database.
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Authenticated Workspace -->
+      <div id="admin-workspace" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Admin Tabs -->
+        <div class="px-5 sm:px-7 py-2.5 bg-sand/60 border-b border-stone flex items-center gap-2 overflow-x-auto shrink-0">
+          <button type="button" data-tab="profile" class="admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-espresso text-alabaster whitespace-nowrap">Profile & Hero</button>
+          <button type="button" data-tab="videos" class="admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-ivory text-espresso border border-stone whitespace-nowrap">Featured Videos</button>
+          <button type="button" data-tab="about" class="admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-ivory text-espresso border border-stone whitespace-nowrap">About Me</button>
+          <button type="button" data-tab="services" class="admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-ivory text-espresso border border-stone whitespace-nowrap">Services</button>
+          <button type="button" data-tab="inquiries" class="admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-ivory text-espresso border border-stone whitespace-nowrap">Inquiries (<span id="admin-inq-count">0</span>)</button>
+          <button type="button" data-tab="settings" class="admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-ivory text-espresso border border-stone whitespace-nowrap">Settings</button>
+        </div>
+
+        <!-- Admin Body -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+
+          <!-- TAB 1: Profile & Hero -->
+          <div id="tab-profile" class="admin-tab-panel space-y-5">
+            <form id="admin-profile-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Full Name</label>
+                  <input id="adm-name" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Professional Title</label>
+                  <input id="adm-title" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Availability Status Badge</label>
+                  <input id="adm-status" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Hero Greeting</label>
+                  <input id="adm-greeting" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-espresso mb-1">Hero Main Headline</label>
+                <input id="adm-headline" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-espresso mb-1">Short Introduction</label>
+                <textarea id="adm-intro" rows="2" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm resize-none"></textarea>
+              </div>
+
+              <div class="pt-3 border-t border-stone">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-bronze mb-3">Contact & Booking Links</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">WhatsApp Number (digits or with country code)</label>
+                    <input id="adm-whatsapp" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Email Address</label>
+                    <input id="adm-email" type="email" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Instagram URL</label>
+                    <input id="adm-instagram" type="url" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Google Calendar Booking URL</label>
+                    <input id="adm-booking-url" type="url" placeholder="https://calendar.app.google/..." class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-stone">
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-bronze mb-3">Section Headings & Footer</h4>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Services Section Title</label>
+                    <input id="adm-services-heading" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Work Process Title</label>
+                    <input id="adm-process-heading" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Contact Section Title</label>
+                    <input id="adm-contact-heading" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-espresso mb-1">Footer Heading</label>
+                    <input id="adm-footer-heading" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                  </div>
+                </div>
+                <div class="mt-4">
+                  <label class="block text-xs font-medium text-espresso mb-1">Footer Tagline</label>
+                  <input id="adm-footer-tagline" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-2">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-espresso text-alabaster px-6 py-2.5 text-sm font-medium hover:bg-bronze-dark transition-colors">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 2: Featured Videos -->
+          <div id="tab-videos" class="admin-tab-panel hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-2xl font-medium text-espresso">Manage Featured Creative Work</h3>
+                <p class="text-xs text-taupe">Add or replace MP4, YouTube, or Vimeo videos and upload custom thumbnails.</p>
+              </div>
+              <button id="adm-new-video-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-espresso text-alabaster px-4 py-2 text-xs font-medium hover:bg-bronze-dark transition-colors">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Add Video</span>
+              </button>
+            </div>
+
+            <!-- Video Form -->
+            <form id="admin-video-form" class="hidden rounded-2xl border border-stone bg-ivory p-5 space-y-4">
+              <input id="vid-edit-id" type="hidden" />
+              <div class="flex items-center justify-between">
+                <h4 id="vid-form-title" class="text-sm font-semibold text-espresso">Add Featured Video</h4>
+                <button id="vid-form-cancel" type="button" class="text-xs text-taupe hover:text-espresso">Cancel</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Video Title <span class="text-rose-600">*</span></label>
+                  <input id="vid-title" type="text" required placeholder="e.g. Botanical Serum Launch Film" class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Category</label>
+                  <select id="vid-category" class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm">
+                    <option value="Product Commercials">Product Commercials</option>
+                    <option value="AI Video Ads">AI Video Ads</option>
+                    <option value="AI Influencer Videos">AI Influencer Videos</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Source Type</label>
+                  <select id="vid-type" class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm">
+                    <option value="mp4">MP4 Video URL</option>
+                    <option value="youtube">YouTube Link</option>
+                    <option value="vimeo">Vimeo Link</option>
+                    <option value="demo">Demo Preview Only</option>
+                  </select>
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-medium text-espresso mb-1">Video URL (MP4 / YouTube / Vimeo)</label>
+                  <input id="vid-url" type="url" placeholder="https://..." class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Duration Label</label>
+                  <input id="vid-duration" type="text" placeholder="0:30" class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Custom Thumbnail Upload</label>
+                  <input id="vid-thumb-file" type="file" accept="image/*" class="w-full text-xs text-taupe file:mr-3 file:rounded-full file:border-0 file:bg-sand file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-espresso hover:file:bg-stone" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-espresso mb-1">Short Description</label>
+                <textarea id="vid-desc" rows="2" placeholder="Brief note on the concept and creative goal..." class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm resize-none"></textarea>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <label class="inline-flex items-center gap-2 text-xs text-espresso cursor-pointer">
+                  <input id="vid-featured-hero" type="checkbox" class="rounded border-stone" />
+                  <span>Set as Hero Featured Video</span>
+                </label>
+                <button type="submit" class="rounded-full bg-espresso text-alabaster px-5 py-2 text-xs font-medium hover:bg-bronze-dark transition-colors">Save Video</button>
+              </div>
+            </form>
+
+            <!-- Video List -->
+            <div id="admin-video-list" class="space-y-3"></div>
+          </div>
+
+          <!-- TAB 3: About Me -->
+          <div id="tab-about" class="admin-tab-panel hidden space-y-5">
+            <form id="admin-about-form" class="space-y-4">
+              <div class="rounded-2xl border border-stone bg-ivory p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p class="text-sm font-medium text-espresso">Optional Profile Photo</p>
+                  <p class="text-xs text-taupe">Replaces the minimal monogram card in the About Me section.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <input id="adm-about-photo-file" type="file" accept="image/*" class="text-xs text-taupe max-w-[200px] file:mr-2 file:rounded-full file:border-0 file:bg-sand file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-espresso" />
+                  <button id="adm-remove-about-photo" type="button" class="rounded-full border border-stone px-3 py-1.5 text-xs text-rose-700 hover:bg-rose-50 transition-colors">Remove</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-medium text-espresso mb-1">About Section Heading</label>
+                <input id="adm-about-heading" type="text" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-espresso mb-1">Personal Introduction</label>
+                <textarea id="adm-about-intro" rows="3" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm resize-none"></textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Professional Background</label>
+                  <textarea id="adm-about-bg" rows="3" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm resize-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Creative Interests</label>
+                  <textarea id="adm-about-interests" rows="3" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm resize-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Approach to Creating Content</label>
+                  <textarea id="adm-about-approach" rows="3" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm resize-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">Short Description of Work</label>
+                  <textarea id="adm-about-work" rows="3" class="w-full rounded-xl border border-stone bg-ivory px-3.5 py-2 text-sm resize-none"></textarea>
+                </div>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-espresso text-alabaster px-6 py-2.5 text-sm font-medium hover:bg-bronze-dark transition-colors">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Save About Me</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 4: Services -->
+          <div id="tab-services" class="admin-tab-panel hidden space-y-5">
+            <form id="admin-services-form" class="space-y-4">
+              <div id="admin-services-list" class="space-y-3"></div>
+              <div class="flex justify-end pt-2">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-full bg-espresso text-alabaster px-6 py-2.5 text-sm font-medium hover:bg-bronze-dark transition-colors">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Save Services</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 5: Inquiries & Booking Requests -->
+          <div id="tab-inquiries" class="admin-tab-panel hidden space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-2xl font-medium text-espresso">Saved Inquiries & Session Requests</h3>
+                <p class="text-xs text-taupe">Submitted from the Contact and One-on-One Booking sections in this browser.</p>
+              </div>
+              <button id="adm-clear-inquiries" type="button" class="rounded-full border border-stone px-3.5 py-1.5 text-xs text-taupe hover:text-rose-700 hover:border-rose-200 transition-colors">Clear All</button>
+            </div>
+            <div id="admin-inquiries-list" class="space-y-3"></div>
+          </div>
+
+          <!-- TAB 6: Settings -->
+          <div id="tab-settings" class="admin-tab-panel hidden space-y-5">
+            <form id="admin-passcode-form" class="rounded-2xl border border-stone bg-ivory p-5 space-y-4">
+              <h4 class="text-sm font-semibold text-espresso">Change Admin Passcode</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-espresso mb-1">New Passcode</label>
+                  <input id="adm-new-passcode" type="password" minlength="4" required placeholder="At least 4 characters" class="w-full rounded-xl border border-stone bg-alabaster px-3.5 py-2 text-sm" />
+                </div>
+                <div class="flex items-end">
+                  <button type="submit" class="rounded-full bg-espresso text-alabaster px-5 py-2 text-xs font-medium hover:bg-bronze-dark transition-colors">Update Passcode</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="rounded-2xl border border-stone bg-ivory p-5 space-y-4">
+              <h4 class="text-sm font-semibold text-espresso">Backup & Restore Content</h4>
+              <p class="text-xs text-taupe">Export your edited website content as a JSON file so you can move or back up your updates anytime.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <button id="adm-export-json" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-stone bg-alabaster px-4 py-2 text-xs font-medium text-espresso hover:border-espresso/40 transition-colors">
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Export JSON</span>
+                </button>
+                <label class="inline-flex items-center gap-1.5 rounded-full border border-stone bg-alabaster px-4 py-2 text-xs font-medium text-espresso hover:border-espresso/40 transition-colors cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Import JSON</span>
+                  <input id="adm-import-json" type="file" accept="application/json" class="hidden" />
+                </label>
+                <button id="adm-reset-defaults" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-medium text-rose-700 hover:bg-rose-100 transition-colors">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>Reset to Default</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       APPLICATION STATE & LOGIC
+  ==================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'aiswarya_site_state_v1';
+      const INQ_KEY = 'aiswarya_site_inquiries_v1';
+      const AUTH_KEY = 'aiswarya_admin_pass_v1';
+
+      const DEFAULT_STATE = {
+        profile: {
+          name: 'Aiswarya',
+          title: 'SMM',
+          status: 'Available for New Projects',
+          greeting: "Hey, I'm Aiswarya.",
+          headline: "Let's Create Videos That Make Brands Stand Out.",
+          intro: 'Sales,',
+          whatsapp: '7750862365',
+          email: 'aiswaryaswain27@gmail.com',
+          instagram: 'https://www.instagram.com/aiswaryaa_15?igsh=NmE5eGs3dXR6bzJv',
+          bookingUrl: '',
+          servicesHeading: 'What I Create',
+          processHeading: 'Simple Process. Creative Results.',
+          contactHeading: 'Have a Project in Mind?',
+          footerHeading: "Let's Work with Aiswarya.",
+          footerTagline: 'Social Media Marketing & creative video production crafted to help modern brands earn attention and drive sales.',
+        },
+        about: {
+          photo: '',
+          heading: 'Strategy Meets Cinematic Storytelling',
+          intro: "I'm Aiswarya, a Social Media Marketer focused on crafting video content that doesn't just look refined—it connects with real audiences and supports brand growth.",
+          background: 'Experience across Social Media Marketing (SMM) and sales-focused content creation tailored for modern digital brands.',
+          interests: 'Minimalist visual storytelling, short-form product cinematography, AI-assisted video workflows, and brand aesthetics.',
+          approach: 'Every frame starts with a clear hook, purposeful pacing, and a clean visual identity designed to stop the scroll naturally.',
+          workDesc: 'From polished product commercials and AI video ads to relatable UGC formats, every project is built ready to publish.',
+        },
+        services: [
+          {
+            id: 'svc-1',
+            title: 'UGC Video Ads',
+            description: 'Authentic, relatable creator-style videos structured to build instant trust and convert viewers across paid social feeds.',
+            icon: 'smartphone',
+          },
+          {
+            id: 'svc-2',
+            title: 'AI UGC Ads',
+            description: 'Fast, scalable AI-assisted creator ads designed for rapid creative testing, product hooks, and localized campaigns.',
+            icon: 'sparkles',
+          },
+          {
+            id: 'svc-3',
+            title: 'AI Video Commercials',
+            description: 'Editorial, studio-grade commercial visuals powered by modern AI workflows—without traditional production bottlenecks.',
+            icon: 'clapperboard',
+          },
+          {
+            id: 'svc-4',
+            title: 'Product Video Ads',
+            description: 'Clean, detail-rich product showcases highlighting texture, packaging, and value for launches and ecommerce pages.',
+            icon: 'film',
+          },
+          {
+            id: 'svc-5',
+            title: 'Social Media Video Ads',
+            description: 'Scroll-stopping vertical videos tailored for Instagram Reels, Shorts, and paid social placements with crisp pacing.',
+            icon: 'play-circle',
+          },
+        ],
+        videos: [
+          {
+            id: 'vid-hero',
+            title: 'Minimalist Skincare Launch Film',
+            category: 'Product Commercials',
+            type: 'demo',
+            url: '',
+            duration: '0:30',
+            description: 'Warm travertine studio lighting and subtle motion crafted for luxury skincare product launches. Replace with your own MP4, YouTube, or Vimeo link in Admin.',
+            thumbnail: 'images/watermarked_img_4358394018207626836.png',
+            featuredHero: true,
+          },
+          {
+            id: 'vid-1',
+            title: 'Ceramic Fragrance Product Spot',
+            category: 'Product Commercials',
+            type: 'demo',
+            url: '',
+            duration: '0:25',
+            description: 'Editorial product commercial preview featuring tactile natural textures, soft shadows, and crisp framing.',
+            thumbnail: 'images/watermarked_img_5870120180871009751.png',
+            featuredHero: false,
+          },
+          {
+            id: 'vid-2',
+            title: 'Obsidian Audio Campaign Concept',
+            category: 'AI Video Ads',
+            type: 'demo',
+            url: '',
+            duration: '0:20',
+            description: 'High-contrast AI video ad visual designed for tech and lifestyle brands seeking a bold, luxury campaign feel.',
+            thumbnail: 'images/watermarked_img_10505620199815898239.png',
+            featuredHero: false,
+          },
+          {
+            id: 'vid-3',
+            title: 'Creator Studio Explainer Format',
+            category: 'AI Influencer Videos',
+            type: 'demo',
+            url: '',
+            duration: '0:35',
+            description: 'Clean, modern creator desk format ideal for AI influencer product walkthroughs, talking-head hooks, and social ads.',
+            thumbnail: 'images/watermarked_img_17372926845511206529.png',
+            featuredHero: false,
+          },
+        ],
+      };
+
+      // Safe localStorage helpers
+      function safeGet(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function safeSet(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {
+          // Storage quota or sandbox restriction fallback silently
+        }
+      }
+
+      let state = safeGet(STORAGE_KEY, null) || JSON.parse(JSON.stringify(DEFAULT_STATE));
+      let inquiries = safeGet(INQ_KEY, []);
+      let adminPasscode = (safeGet(AUTH_KEY, 'aiswarya2026')) || 'aiswarya2026';
+      let isAdminUnlocked = false;
+      let activeCategory = 'All';
+      let uploadedThumbData = '';
+      let calDate = new Date();
+      let selectedBookingDate = '';
+
+      // Utility functions
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeWhatsApp(num) {
+        const digits = String(num || '').replace(/\D/g, '');
+        if (!digits) return '';
+        if (digits.length === 10) return '91' + digits;
+        return digits;
+      }
+
+      function extractInstagramHandle(url) {
+        try {
+          const u = new URL(url);
+          const part = u.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+          return part ? '@' + part : 'Instagram';
+        } catch (e) {
+          return 'Instagram';
+        }
+      }
+
+      function parseYouTubeId(url) {
+        try {
+          const m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+          return m ? m[1] : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function parseVimeoId(url) {
+        try {
+          const m = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+          return m ? m[1] : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function showToast(message, isError) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto rounded-full px-4 py-2.5 text-xs font-medium shadow-lg border transition-all duration-300 ' +
+          (isError ? 'bg-rose-900 text-white border-rose-700' : 'bg-espresso text-alabaster border-espresso');
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 300);
+        }, 3200);
+      }
+
+      function saveState() {
+        safeSet(STORAGE_KEY, state);
+      }
+
+      // Render entire live website from state
+      function renderSite() {
+        const p = state.profile;
+        const a = state.about;
+        const monogram = (p.name || 'A').trim().charAt(0).toUpperCase() || 'A';
+
+        document.title = p.name + ' — ' + p.title + ' & Creative Video Production';
+
+        // Nav & Hero
+        setText('nav-monogram', monogram);
+        setText('nav-brand-name', p.name);
+        setText('hero-status', p.status);
+        setText('hero-greeting', p.greeting);
+        setText('hero-headline', p.headline);
+        setText('hero-title-badge', p.title);
+        setText('hero-intro', p.intro);
+
+        // Hero Featured Video
+        const heroVid = state.videos.find(v => v.featuredHero) || state.videos[0];
+        if (heroVid) {
+          setText('hero-video-category', heroVid.category);
+          setText('hero-video-duration', heroVid.duration || '0:30');
+          setText('hero-video-title', heroVid.title);
+          setText('hero-video-tag', heroVid.type === 'demo' ? 'Featured Preview • Demo' : 'Featured Video • ' + heroVid.type.toUpperCase());
+          const thumbEl = document.getElementById('hero-video-thumb');
+          if (thumbEl && heroVid.thumbnail) thumbEl.src = heroVid.thumbnail;
+        }
+
+        // Render Featured Creative Work Grid
+        renderWorkGrid();
+
+        // About Me
+        setText('about-monogram-letter', monogram);
+        setText('about-card-name', p.name);
+        setText('about-card-title', p.title);
+        setText('about-heading', a.heading);
+        setText('about-intro', a.intro);
+        setText('about-background', a.background);
+        setText('about-interests', a.interests);
+        setText('about-approach', a.approach);
+        setText('about-work-desc', a.workDesc);
+
+        const photoImg = document.getElementById('about-photo-img');
+        const photoPlaceholder = document.getElementById('about-monogram-placeholder');
+        if (a.photo) {
+          photoImg.src = a.photo;
+          photoImg.classList.remove('hidden');
+          photoPlaceholder.classList.add('hidden');
+        } else {
+          photoImg.classList.add('hidden');
+          photoPlaceholder.classList.remove('hidden');
+        }
+
+        // Services & dropdown
+        setText('services-heading', p.servicesHeading);
+        renderServices();
+
+        // Process
+        setText('process-heading', p.processHeading);
+
+        // Contact Heading & Direct Links
+        setText('contact-heading', p.contactHeading);
+        const waDigits = normalizeWhatsApp(p.whatsapp);
+        const waHref = waDigits ? 'https://wa.me/' + waDigits : '#contact';
+        const mailHref = p.email ? 'mailto:' + p.email : '#contact';
+        const igHref = p.instagram || '#contact';
+
+        setHref('contact-wa-link', waHref);
+        setText('contact-wa-display', p.whatsapp ? (waDigits.startsWith('91') && p.whatsapp.length === 10 ? '+91 ' + p.whatsapp : p.whatsapp) : 'Not set');
+        setHref('contact-email-link', mailHref);
+        setText('contact-email-display', p.email || 'Not set');
+        setHref('contact-ig-link', igHref);
+        setText('contact-ig-display', extractInstagramHandle(p.instagram));
+
+        // Footer
+        setText('footer-heading', p.footerHeading);
+        setText('footer-tagline', p.footerTagline);
+        setHref('footer-ig-link', igHref);
+        setHref('footer-wa-link', waHref);
+        setHref('footer-email-link', mailHref);
+        setText('footer-copyright', 'Copyright © 2026 ' + p.name + '. All Rights Reserved.');
+
+        // Booking Google Calendar Integration
+        const liveWrap = document.getElementById('booking-calendar-live');
+        const setupWrap = document.getElementById('booking-setup-view');
+        const liveLink = document.getElementById('booking-live-link');
+        const liveIframe = document.getElementById('booking-calendar-iframe');
+        if (p.bookingUrl && /^https:\/\//i.test(p.bookingUrl.trim())) {
+          liveWrap.classList.remove('hidden');
+          setupWrap.classList.add('hidden');
+          liveLink.href = p.bookingUrl.trim();
+          if (liveIframe.getAttribute('src') !== p.bookingUrl.trim()) {
+            liveIframe.setAttribute('src', p.bookingUrl.trim());
+          }
+        } else {
+          liveWrap.classList.add('hidden');
+          setupWrap.classList.remove('hidden');
+          liveIframe.removeAttribute('src');
+        }
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function setText(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      }
+      function setHref(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('href', val);
+      }
+
+      function renderWorkGrid() {
+        const grid = document.getElementById('work-grid');
+        if (!grid) return;
+
+        const filtered = activeCategory === 'All'
+          ? state.videos
+          : state.videos.filter(v => v.category === activeCategory);
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="col-span-full rounded-3xl border border-stone bg-ivory p-10 text-center text-sm text-taupe">No videos in this category yet. Add one from the Admin Dashboard.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(v => {
+          const typeLabel = v.type === 'demo' ? 'Demo' : v.type.toUpperCase();
+          return `
+            <article class="video-card group rounded-3xl overflow-hidden border border-stone bg-ivory shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col" data-video-id="${escapeHtml(v.id)}" role="button" tabindex="0">
+              <div class="aspect-[4/3] w-full overflow-hidden bg-sand relative">
+                <img src="${escapeHtml(v.thumbnail || DEFAULT_STATE.videos[1].thumbnail)}" alt="${escapeHtml(v.title)}" class="w-full h-full object-cover" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso/45 via-transparent to-transparent"></div>
+                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                  <span class="rounded-full bg-ivory/90 backdrop-blur px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-espresso">${escapeHtml(typeLabel)}</span>
+                  <span class="rounded-full bg-espresso/75 backdrop-blur px-2.5 py-1 text-[10px] font-medium text-alabaster">${escapeHtml(v.duration || '0:30')}</span>
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <span class="w-12 h-12 rounded-full bg-ivory/92 text-espresso flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-110">
+                    <i data-lucide="play" class="w-4 h-4 fill-espresso ml-0.5"></i>
+                  </span>
+                </div>
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <p class="text-[11px] font-medium uppercase tracking-[0.15em] text-bronze">${escapeHtml(v.category)}</p>
+                  <h3 class="font-display text-2xl font-medium text-espresso mt-1 leading-snug">${escapeHtml(v.title)}</h3>
+                  <p class="text-xs text-taupe leading-relaxed mt-2 line-clamp-2">${escapeHtml(v.description || '')}</p>
+                </div>
+                <div class="pt-3 border-t border-stone/60 flex items-center justify-between text-xs font-medium text-espresso">
+                  <span>Watch Preview</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-taupe group-hover:text-espresso transition-colors"></i>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-video-id]').forEach(card => {
+          card.addEventListener('click', () => openVideoModal(card.getAttribute('data-video-id')));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openVideoModal(card.getAttribute('data-video-id'));
+            }
+          });
+        });
+
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderServices() {
+        const grid = document.getElementById('services-grid');
+        const dropdown = document.getElementById('inq-service');
+        if (!grid) return;
+
+        grid.innerHTML = state.services.map((s, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          return `
+            <div class="rounded-3xl border border-stone bg-ivory p-7 flex flex-col justify-between gap-6 hover:border-bronze/50 hover:shadow-sm transition-all">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="w-11 h-11 rounded-2xl bg-sand flex items-center justify-center text-espresso">
+                    <i data-lucide="${escapeHtml(s.icon || 'sparkles')}" class="w-5 h-5"></i>
+                  </span>
+                  <span class="font-display text-2xl text-bronze/75 font-medium">${num}</span>
+                </div>
+                <div>
+                  <h3 class="font-display text-2xl sm:text-[26px] font-medium text-espresso leading-tight">${escapeHtml(s.title)}</h3>
+                  <p class="text-sm text-taupe leading-relaxed mt-2.5">${escapeHtml(s.description)}</p>
+                </div>
+              </div>
+              <button type="button" data-service-inquire="${escapeHtml(s.title)}" class="service-inquire-btn inline-flex items-center justify-between w-full rounded-full border border-stone px-4 py-2.5 text-xs font-medium text-espresso hover:bg-espresso hover:text-alabaster hover:border-espresso transition-all">
+                <span>Inquire Now</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.service-inquire-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const svc = btn.getAttribute('data-service-inquire');
+            const select = document.getElementById('inq-service');
+            if (select) select.value = svc;
+            const contact = document.getElementById('contact');
+            if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+            showToast('Selected "' + svc + '" in inquiry form');
+          });
+        });
+
+        if (dropdown) {
+          const current = dropdown.value;
+          dropdown.innerHTML = '<option value="">Select a service...</option>' +
+            state.services.map(s => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`).join('');
+          if (current && state.services.some(s => s.title === current)) {
+            dropdown.value = current;
+          }
+        }
+      }
+
+      // Video Modal Logic
+      function openVideoModal(videoId) {
+        const vid = state.videos.find(v => v.id === videoId) || state.videos[0];
+        if (!vid) return;
+
+        const modal = document.getElementById('video-modal');
+        const stage = document.getElementById('video-modal-stage');
+        setText('video-modal-category', vid.category);
+        setText('video-modal-title', vid.title);
+        setText('video-modal-desc', vid.description || '');
+        setText('video-modal-type-badge', vid.type === 'demo' ? 'Demo Preview' : vid.type.toUpperCase());
+
+        let innerHtml = '';
+        if (vid.type === 'mp4' && vid.url) {
+          innerHtml = `<video src="${escapeHtml(vid.url)}" poster="${escapeHtml(vid.thumbnail || '')}" controls autoplay playsinline class="w-full h-full object-contain bg-black"></video>`;
+        } else if (vid.type === 'youtube' && vid.url) {
+          const ytId = parseYouTubeId(vid.url);
+          if (ytId) {
+            innerHtml = `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}?autoplay=1&rel=0" title="${escapeHtml(vid.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe>`;
+          }
+        } else if (vid.type === 'vimeo' && vid.url) {
+          const vmId = parseVimeoId(vid.url);
+          if (vmId) {
+            innerHtml = `<iframe src="https://player.vimeo.com/video/${escapeHtml(vmId)}?autoplay=1" title="${escapeHtml(vid.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe>`;
+          }
+        }
+
+        if (!innerHtml) {
+          innerHtml = `
+            <div class="relative w-full h-full flex items-center justify-center">
+              <img src="${escapeHtml(vid.thumbnail || '')}" alt="${escapeHtml(vid.title)}" class="w-full h-full object-cover opacity-50" />
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 bg-espresso/45 text-alabaster">
+                <span class="w-14 h-14 rounded-full border border-alabaster/40 flex items-center justify-center mb-3">
+                  <i data-lucide="film" class="w-6 h-6"></i>
+                </span>
+                <p class="font-display text-2xl sm:text-3xl font-medium">Demo Video Slot</p>
+                <p class="text-xs sm:text-sm text-alabaster/80 max-w-md mt-2">
+                  Replace this slot in <strong>Admin → Featured Videos</strong> with any MP4, YouTube, or Vimeo link to enable full playback.
+                </p>
+              </div>
+            </div>
+          `;
+        }
+
+        stage.innerHTML = innerHtml;
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      function closeVideoModal() {
+        const modal = document.getElementById('video-modal');
+        const stage = document.getElementById('video-modal-stage');
+        modal.classList.add('hidden');
+        stage.innerHTML = '';
+        document.body.style.overflow = '';
+      }
+
+      // Booking Mini Calendar
+      function renderBookingCalendar() {
+        const monthLabel = document.getElementById('cal-month-label');
+        const grid = document.getElementById('cal-days-grid');
+        if (!monthLabel || !grid) return;
+
+        const year = calDate.getFullYear();
+        const month = calDate.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        monthLabel.textContent = calDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+        let html = '';
+        for (let i = 0; i < firstDay; i++) {
+          html += '<span></span>';
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dt = new Date(year, month, d);
+          const iso = dt.toISOString().split('T')[0];
+          const isPast = dt < today;
+          const isSelected = selectedBookingDate === iso;
+          const classes = isPast
+            ? 'py-2 rounded-lg text-taupe/40 cursor-not-allowed'
+            : isSelected
+              ? 'py-2 rounded-lg bg-espresso text-alabaster font-medium cursor-pointer'
+              : 'py-2 rounded-lg hover:bg-sand text-espresso cursor-pointer transition-colors';
+          html += `<button type="button" data-date="${iso}" ${isPast ? 'disabled' : ''} class="${classes}">${d}</button>`;
+        }
+        grid.innerHTML = html;
+
+        grid.querySelectorAll('button[data-date]:not([disabled])').forEach(btn => {
+          btn.addEventListener('click', () => {
+            selectedBookingDate = btn.getAttribute('data-date');
+            const input = document.getElementById('book-selected-date');
+            if (input) {
+              const pretty = new Date(selectedBookingDate + 'T00:00:00').toLocaleDateString('en-US', {
+                weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
+              });
+              input.value = pretty;
+            }
+            renderBookingCalendar();
+          });
+        });
+      }
+
+      // Admin Dashboard Functions
+      function openAdmin() {
+        document.getElementById('admin-overlay').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (isAdminUnlocked) {
+          populateAdminForms();
+        }
+      }
+      function closeAdmin() {
+        document.getElementById('admin-overlay').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function populateAdminForms() {
+        const p = state.profile;
+        const a = state.about;
+        setVal('adm-name', p.name);
+        setVal('adm-title', p.title);
+        setVal('adm-status', p.status);
+        setVal('adm-greeting', p.greeting);
+        setVal('adm-headline', p.headline);
+        setVal('adm-intro', p.intro);
+        setVal('adm-whatsapp', p.whatsapp);
+        setVal('adm-email', p.email);
+        setVal('adm-instagram', p.instagram);
+        setVal('adm-booking-url', p.bookingUrl);
+        setVal('adm-services-heading', p.servicesHeading);
+        setVal('adm-process-heading', p.processHeading);
+        setVal('adm-contact-heading', p.contactHeading);
+        setVal('adm-footer-heading', p.footerHeading);
+        setVal('adm-footer-tagline', p.footerTagline);
+
+        setVal('adm-about-heading', a.heading);
+        setVal('adm-about-intro', a.intro);
+        setVal('adm-about-bg', a.background);
+        setVal('adm-about-interests', a.interests);
+        setVal('adm-about-approach', a.approach);
+        setVal('adm-about-work', a.workDesc);
+
+        renderAdminVideoList();
+        renderAdminServicesList();
+        renderAdminInquiries();
+      }
+
+      function setVal(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val == null ? '' : val;
+      }
+
+      function renderAdminVideoList() {
+        const list = document.getElementById('admin-video-list');
+        if (!list) return;
+        if (!state.videos.length) {
+          list.innerHTML = '<p class="text-xs text-taupe py-4 text-center">No featured videos yet.</p>';
+          return;
+        }
+        list.innerHTML = state.videos.map(v => `
+          <div class="rounded-2xl border border-stone bg-ivory p-3.5 flex flex-col sm:flex-row sm:items-center gap-3.5 justify-between">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="${escapeHtml(v.thumbnail || DEFAULT_STATE.videos[1].thumbnail)}" alt="" class="w-16 h-12 rounded-xl object-cover bg-sand shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <p class="text-sm font-medium text-espresso truncate">${escapeHtml(v.title)}</p>
+                  ${v.featuredHero ? '<span class="rounded-full bg-amber-100 text-amber-800 px-2 py-0.5 text-[10px] font-medium">Hero</span>' : ''}
+                </div>
+                <p class="text-xs text-taupe">${escapeHtml(v.category)} • ${escapeHtml(v.type.toUpperCase())} • ${escapeHtml(v.duration || '0:30')}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-edit-vid="${escapeHtml(v.id)}" class="rounded-full border border-stone px-3 py-1.5 text-xs font-medium text-espresso hover:bg-sand transition-colors">Edit</button>
+              <button type="button" data-del-vid="${escapeHtml(v.id)}" class="rounded-full border border-rose-200 px-3 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50 transition-colors">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-edit-vid]').forEach(btn => {
+          btn.addEventListener('click', () => openVideoEditForm(btn.getAttribute('data-edit-vid')));
+        });
+        list.querySelectorAll('[data-del-vid]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-del-vid');
+            state.videos = state.videos.filter(v => v.id !== id);
+            if (!state.videos.some(v => v.featuredHero) && state.videos[0]) {
+              state.videos[0].featuredHero = true;
+            }
+            saveState();
+            renderSite();
+            renderAdminVideoList();
+            showToast('Video removed');
+          });
+        });
+      }
+
+      function openVideoEditForm(id) {
+        const form = document.getElementById('admin-video-form');
+        const vid = id ? state.videos.find(v => v.id === id) : null;
+        uploadedThumbData = '';
+        setVal('vid-thumb-file', '');
+
+        if (vid) {
+          setText('vid-form-title', 'Edit Featured Video');
+          setVal('vid-edit-id', vid.id);
+          setVal('vid-title', vid.title);
+          setVal('vid-category', vid.category);
+          setVal('vid-type', vid.type);
+          setVal('vid-url', vid.url);
+          setVal('vid-duration', vid.duration);
+          setVal('vid-desc', vid.description);
+          document.getElementById('vid-featured-hero').checked = !!vid.featuredHero;
+        } else {
+          setText('vid-form-title', 'Add Featured Video');
+          setVal('vid-edit-id', '');
+          setVal('vid-title', '');
+          setVal('vid-category', 'Product Commercials');
+          setVal('vid-type', 'mp4');
+          setVal('vid-url', '');
+          setVal('vid-duration', '0:30');
+          setVal('vid-desc', '');
+          document.getElementById('vid-featured-hero').checked = false;
+        }
+        form.classList.remove('hidden');
+        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function renderAdminServicesList() {
+        const container = document.getElementById('admin-services-list');
+        if (!container) return;
+        container.innerHTML = state.services.map((s, idx) => `
+          <div class="rounded-2xl border border-stone bg-ivory p-4 space-y-3" data-svc-idx="${idx}">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-medium text-taupe mb-1">Service ${idx + 1} Title</label>
+                <input type="text" data-svc-title="${idx}" value="${escapeHtml(s.title)}" class="w-full rounded-xl border border-stone bg-alabaster px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-taupe mb-1">Icon</label>
+                <select data-svc-icon="${idx}" class="w-full rounded-xl border border-stone bg-alabaster px-3 py-2 text-sm">
+                  <option value="smartphone" ${s.icon === 'smartphone' ? 'selected' : ''}>Smartphone</option>
+                  <option value="sparkles" ${s.icon === 'sparkles' ? 'selected' : ''}>Sparkles</option>
+                  <option value="clapperboard" ${s.icon === 'clapperboard' ? 'selected' : ''}>Clapperboard</option>
+                  <option value="film" ${s.icon === 'film' ? 'selected' : ''}>Film</option>
+                  <option value="play-circle" ${s.icon === 'play-circle' ? 'selected' : ''}>Play Circle</option>
+                  <option value="video" ${s.icon === 'video' ? 'selected' : ''}>Video Camera</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-taupe mb-1">Description</label>
+              <textarea rows="2" data-svc-desc="${idx}" class="w-full rounded-xl border border-stone bg-alabaster px-3 py-2 text-sm resize-none">${escapeHtml(s.description)}</textarea>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderAdminInquiries() {
+        const countEl = document.getElementById('admin-inq-count');
+        const list = document.getElementById('admin-inquiries-list');
+        if (countEl) countEl.textContent = String(inquiries.length);
+        if (!list) return;
+
+        if (!inquiries.length) {
+          list.innerHTML = '<div class="rounded-2xl border border-stone bg-ivory p-8 text-center text-xs text-taupe">No inquiries or booking requests saved yet.</div>';
+          return;
+        }
+
+        list.innerHTML = inquiries.slice().reverse().map((item, revIdx) => {
+          const origIdx = inquiries.length - 1 - revIdx;
+          return `
+            <div class="rounded-2xl border border-stone bg-ivory p-4 space-y-2">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block rounded-full bg-sand px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-bronze">${escapeHtml(item.kind)}</span>
+                  <h4 class="text-sm font-medium text-espresso mt-1">${escapeHtml(item.name)} <span class="font-normal text-taupe">(${escapeHtml(item.email)})</span></h4>
+                </div>
+                <button type="button" data-del-inq="${origIdx}" class="text-xs text-taupe hover:text-rose-700">Delete</button>
+              </div>
+              <p class="text-xs text-taupe">${escapeHtml(item.meta)}</p>
+              <p class="text-xs text-espresso/90 leading-relaxed bg-alabaster rounded-xl p-3 border border-stone/60">${escapeHtml(item.message)}</p>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-del-inq]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-del-inq'));
+            inquiries.splice(idx, 1);
+            safeSet(INQ_KEY, inquiries);
+            renderAdminInquiries();
+          });
+        });
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Mobile menu
+        const mobBtn = document.getElementById('mobile-menu-toggle');
+        const mobMenu = document.getElementById('mobile-menu');
+        mobBtn.addEventListener('click', () => mobMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => mobMenu.classList.add('hidden'));
+        });
+
+        // Hero video click
+        const heroCard = document.getElementById('hero-video-card');
+        heroCard.addEventListener('click', () => {
+          const heroVid = state.videos.find(v => v.featuredHero) || state.videos[0];
+          if (heroVid) openVideoModal(heroVid.id);
+        });
+        heroCard.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const heroVid = state.videos.find(v => v.featuredHero) || state.videos[0];
+            if (heroVid) openVideoModal(heroVid.id);
+          }
+        });
+
+        // Category Filter Buttons
+        document.querySelectorAll('.work-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category');
+            document.querySelectorAll('.work-filter-btn').forEach(b => {
+              const active = b.getAttribute('data-category') === activeCategory;
+              b.className = active
+                ? 'work-filter-btn rounded-full px-4 py-2 text-xs font-medium transition-all bg-espresso text-alabaster'
+                : 'work-filter-btn rounded-full px-4 py-2 text-xs font-medium transition-all bg-ivory text-espresso border border-stone hover:border-espresso/40';
+            });
+            renderWorkGrid();
+          });
+        });
+
+        // Video modal close
+        document.getElementById('close-video-modal').addEventListener('click', closeVideoModal);
+        document.getElementById('video-modal-inquire').addEventListener('click', closeVideoModal);
+        document.getElementById('video-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'video-modal') closeVideoModal();
+        });
+
+        // Booking calendar nav
+        document.getElementById('cal-prev-month').addEventListener('click', () => {
+          calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
+          renderBookingCalendar();
+        });
+        document.getElementById('cal-next-month').addEventListener('click', () => {
+          calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1);
+          renderBookingCalendar();
+        });
+
+        // Booking Form Submission
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('book-name').value.trim();
+          const email = document.getElementById('book-email').value.trim();
+          const phone = document.getElementById('book-phone').value.trim();
+          const dateLabel = document.getElementById('book-selected-date').value.trim();
+          const timePref = document.getElementById('booking-time-pref').value.trim();
+          const details = document.getElementById('book-details').value.trim();
+
+          const errEl = document.getElementById('booking-error');
+          const okEl = document.getElementById('booking-success');
+          errEl.classList.add('hidden');
+          okEl.classList.add('hidden');
+
+          if (!name || !email || !phone || !dateLabel) {
+            errEl.textContent = 'Please enter your name, email, phone number, and pick a preferred date on the calendar.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEl.textContent = 'Please enter a valid email address.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const msgText = `Discovery Session Request\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nPreferred Date: ${dateLabel}\nTime Window: ${timePref || 'Flexible'}\nDetails: ${details || 'N/A'}`;
+          inquiries.push({
+            kind: 'Booking Request',
+            name,
+            email,
+            meta: `${dateLabel} • ${timePref || 'Flexible'} • ${phone}`,
+            message: details || '30-minute discovery session requested.',
+          });
+          safeSet(INQ_KEY, inquiries);
+          renderAdminInquiries();
+
+          const waDigits = normalizeWhatsApp(state.profile.whatsapp);
+          document.getElementById('booking-send-wa').href = `https://wa.me/${waDigits}?text=${encodeURIComponent(msgText)}`;
+          document.getElementById('booking-send-email').href = `mailto:${state.profile.email}?subject=${encodeURIComponent('30-Min Discovery Call Request — ' + name)}&body=${encodeURIComponent(msgText)}`;
+
+          okEl.classList.remove('hidden');
+          showToast('Booking request saved—send via WhatsApp or Email to confirm');
+        });
+
+        // Contact Form Submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('inq-name').value.trim();
+          const email = document.getElementById('inq-email').value.trim();
+          const brand = document.getElementById('inq-brand').value.trim();
+          const service = document.getElementById('inq-service').value.trim();
+          const desc = document.getElementById('inq-desc').value.trim();
+
+          const errEl = document.getElementById('contact-error');
+          const okEl = document.getElementById('contact-success');
+          errEl.classList.add('hidden');
+          okEl.classList.add('hidden');
+
+          if (!name || !email || !service || !desc) {
+            errEl.textContent = 'Please complete your Full Name, Email Address, Service Required, and Project Description.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            errEl.textContent = 'Please enter a valid email address.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const msgText = `New Project Inquiry\nName: ${name}\nEmail: ${email}\nBrand: ${brand || 'N/A'}\nService: ${service}\nProject: ${desc}`;
+          inquiries.push({
+            kind: 'Project Inquiry',
+            name,
+            email,
+            meta: `${service}${brand ? ' • ' + brand : ''}`,
+            message: desc,
+          });
+          safeSet(INQ_KEY, inquiries);
+          renderAdminInquiries();
+
+          const waDigits = normalizeWhatsApp(state.profile.whatsapp);
+          document.getElementById('contact-send-wa').href = `https://wa.me/${waDigits}?text=${encodeURIComponent(msgText)}`;
+          document.getElementById('contact-send-email').href = `mailto:${state.profile.email}?subject=${encodeURIComponent('Project Inquiry: ' + service + ' — ' + name)}&body=${encodeURIComponent(msgText)}`;
+
+          okEl.classList.remove('hidden');
+          e.target.reset();
+          showToast('Inquiry saved successfully');
+        });
+
+        // Admin Open / Close / Logout
+        document.getElementById('open-admin-btn').addEventListener('click', openAdmin);
+        document.getElementById('footer-admin-btn').addEventListener('click', openAdmin);
+        document.getElementById('close-admin-btn').addEventListener('click', closeAdmin);
+        document.getElementById('admin-overlay').addEventListener('click', (e) => {
+          if (e.target.id === 'admin-overlay') closeAdmin();
+        });
+        document.getElementById('admin-logout-btn').addEventListener('click', () => {
+          isAdminUnlocked = false;
+          document.getElementById('admin-workspace').classList.add('hidden');
+          document.getElementById('admin-login-view').classList.remove('hidden');
+          document.getElementById('admin-logout-btn').classList.add('hidden');
+          setVal('admin-passcode-input', '');
+          showToast('Admin Dashboard locked');
+        });
+
+        // Admin Login
+        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const entered = document.getElementById('admin-passcode-input').value;
+          const errEl = document.getElementById('admin-login-error');
+          if (entered === adminPasscode) {
+            isAdminUnlocked = true;
+            errEl.classList.add('hidden');
+            document.getElementById('admin-login-view').classList.add('hidden');
+            document.getElementById('admin-workspace').classList.remove('hidden');
+            document.getElementById('admin-logout-btn').classList.remove('hidden');
+            populateAdminForms();
+            showToast('Welcome back, ' + state.profile.name);
+          } else {
+            errEl.classList.remove('hidden');
+          }
+        });
+
+        // Admin Tabs
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tab = btn.getAttribute('data-tab');
+            document.querySelectorAll('.admin-tab-btn').forEach(b => {
+              const active = b.getAttribute('data-tab') === tab;
+              b.className = active
+                ? 'admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-espresso text-alabaster whitespace-nowrap'
+                : 'admin-tab-btn rounded-full px-4 py-1.5 text-xs font-medium bg-ivory text-espresso border border-stone whitespace-nowrap';
+            });
+            document.querySelectorAll('.admin-tab-panel').forEach(p => {
+              p.classList.toggle('hidden', p.id !== 'tab-' + tab);
+            });
+          });
+        });
+
+        // Save Profile Form
+        document.getElementById('admin-profile-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.profile.name = document.getElementById('adm-name').value.trim() || 'Aiswarya';
+          state.profile.title = document.getElementById('adm-title').value.trim();
+          state.profile.status = document.getElementById('adm-status').value.trim();
+          state.profile.greeting = document.getElementById('adm-greeting').value.trim();
+          state.profile.headline = document.getElementById('adm-headline').value.trim();
+          state.profile.intro = document.getElementById('adm-intro').value.trim();
+          state.profile.whatsapp = document.getElementById('adm-whatsapp').value.trim();
+          state.profile.email = document.getElementById('adm-email').value.trim();
+          state.profile.instagram = document.getElementById('adm-instagram').value.trim();
+          state.profile.bookingUrl = document.getElementById('adm-booking-url').value.trim();
+          state.profile.servicesHeading = document.getElementById('adm-services-heading').value.trim();
+          state.profile.processHeading = document.getElementById('adm-process-heading').value.trim();
+          state.profile.contactHeading = document.getElementById('adm-contact-heading').value.trim();
+          state.profile.footerHeading = document.getElementById('adm-footer-heading').value.trim();
+          state.profile.footerTagline = document.getElementById('adm-footer-tagline').value.trim();
+          saveState();
+          renderSite();
+          showToast('Profile & headings updated');
+        });
+
+        // Video Form Controls
+        document.getElementById('adm-new-video-btn').addEventListener('click', () => openVideoEditForm(''));
+        document.getElementById('vid-form-cancel').addEventListener('click', () => {
+          document.getElementById('admin-video-form').classList.add('hidden');
+        });
+        document.getElementById('vid-thumb-file').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => { uploadedThumbData = reader.result; };
+          reader.readAsDataURL(file);
+        });
+        document.getElementById('admin-video-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('vid-edit-id').value;
+          const isHero = document.getElementById('vid-featured-hero').checked;
+          if (isHero) state.videos.forEach(v => { v.featuredHero = false; });
+
+          const payload = {
+            id: editId || ('vid-' + Date.now()),
+            title: document.getElementById('vid-title').value.trim(),
+            category: document.getElementById('vid-category').value,
+            type: document.getElementById('vid-type').value,
+            url: document.getElementById('vid-url').value.trim(),
+            duration: document.getElementById('vid-duration').value.trim() || '0:30',
+            description: document.getElementById('vid-desc').value.trim(),
+            featuredHero: isHero,
+          };
+
+          if (editId) {
+            const idx = state.videos.findIndex(v => v.id === editId);
+            if (idx >= 0) {
+              payload.thumbnail = uploadedThumbData || state.videos[idx].thumbnail;
+              state.videos[idx] = payload;
+            }
+          } else {
+            payload.thumbnail = uploadedThumbData || DEFAULT_STATE.videos[1].thumbnail;
+            state.videos.unshift(payload);
+          }
+
+          saveState();
+          renderSite();
+          renderAdminVideoList();
+          document.getElementById('admin-video-form').classList.add('hidden');
+          showToast(editId ? 'Video updated' : 'Video added');
+        });
+
+        // About Me Form & Photo
+        document.getElementById('adm-about-photo-file').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            state.about.photo = reader.result;
+            saveState();
+            renderSite();
+            showToast('Profile photo updated');
+          };
+          reader.readAsDataURL(file);
+        });
+        document.getElementById('adm-remove-about-photo').addEventListener('click', () => {
+          state.about.photo = '';
+          saveState();
+          renderSite();
+          showToast('Profile photo removed');
+        });
+        document.getElementById('admin-about-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.about.heading = document.getElementById('adm-about-heading').value.trim();
+          state.about.intro = document.getElementById('adm-about-intro').value.trim();
+          state.about.background = document.getElementById('adm-about-bg').value.trim();
+          state.about.interests = document.getElementById('adm-about-interests').value.trim();
+          state.about.approach = document.getElementById('adm-about-approach').value.trim();
+          state.about.workDesc = document.getElementById('adm-about-work').value.trim();
+          saveState();
+          renderSite();
+          showToast('About Me saved');
+        });
+
+        // Services Form
+        document.getElementById('admin-services-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.services.forEach((s, idx) => {
+            const t = document.querySelector(`[data-svc-title="${idx}"]`);
+            const i = document.querySelector(`[data-svc-icon="${idx}"]`);
+            const d = document.querySelector(`[data-svc-desc="${idx}"]`);
+            if (t) s.title = t.value.trim() || s.title;
+            if (i) s.icon = i.value;
+            if (d) s.description = d.value.trim();
+          });
+          saveState();
+          renderSite();
+          showToast('Services updated');
+        });
+
+        // Inquiries Clear
+        document.getElementById('adm-clear-inquiries').addEventListener('click', () => {
+          inquiries = [];
+          safeSet(INQ_KEY, inquiries);
+          renderAdminInquiries();
+          showToast('Cleared saved inquiries');
+        });
+
+        // Settings: Passcode, Export, Import, Reset
+        document.getElementById('admin-passcode-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = document.getElementById('adm-new-passcode').value.trim();
+          if (val.length < 4) return;
+          adminPasscode = val;
+          safeSet(AUTH_KEY, val);
+          setVal('adm-new-passcode', '');
+          showToast('Admin passcode updated');
+        });
+
+        document.getElementById('adm-export-json').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'aiswarya-website-content.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Content exported as JSON');
+        });
+
+        document.getElementById('adm-import-json').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const parsed = JSON.parse(reader.result);
+              if (parsed && parsed.profile && parsed.services && parsed.videos) {
+                state = parsed;
+                saveState();
+                renderSite();
+                populateAdminForms();
+                showToast('Website content imported');
+              } else {
+                showToast('Invalid content JSON format', true);
+              }
+            } catch (err) {
+              showToast('Could not read JSON file', true);
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        document.getElementById('adm-reset-defaults').addEventListener('click', () => {
+          state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+          saveState();
+          renderSite();
+          populateAdminForms();
+          showToast('Website reset to defaults');
+        });
+
+        // Keyboard Escape closes modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeVideoModal();
+            closeAdmin();
+          }
+        });
+      }
+
+      // Subtle reveal on scroll
+      function setupRevealObserver() {
+        const items = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach(el => el.classList.add('visible'));
+          return;
+        }
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        items.forEach(el => obs.observe(el));
+      }
+
+      // Init
+      renderSite();
+      renderBookingCalendar();
+      bindEvents();
+      setupRevealObserver();
+    })();
+  </script>
+</body>
+</html>
